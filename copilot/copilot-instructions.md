@@ -41,9 +41,11 @@ Add comments and docstrings when they clarify purpose, non-obvious behaviour, co
 
 ## Debugging and validation
 
+- When the user reports a failure (hook, CI, IDE console), read the actual output first: local logs (e.g. `~/.cache/pre-commit/pre-commit.log`) or ask for it. Do not guess, and do not treat your own reproduction as that output. Interpret ambiguous terms such as "git console" as local tooling (IDE or terminal) before assuming a remote service.
 - Run project commands from the repository or its worktree, not a session-state directory; keep environments, dependencies and build outputs in repository-supported locations.
 - Before changing code or setup, inspect the relevant documentation, test configuration, fixtures and Compose files. Record the working directory, exact command, relevant non-secret configuration and tool versions, and expected versus actual result.
-- Reproduce with the narrowest relevant command and diagnose the failing layer. Preserve the documented test path, environments and shared services; do not replace or remove them to make a command pass.
+- Reproduce with the narrowest relevant command, through the same wrapper when present (e.g. `pre-commit`, `uv run`, `make`) so dependency resolution and private-index authentication match, and diagnose the failing layer. Preserve the documented test path, environments and shared services; do not replace or remove them to make a command pass.
+- Report authentication failures before investigating other causes. State only diagnoses that explain the reported error; label other findings as unrelated or unverified.
 - Before attributing a test failure to a change, run the same check on the pre-change baseline under comparable configuration and dependencies and compare the results; if no baseline is available, report regression status as unverified.
 - After a fix, rerun the failing command and relevant broader checks.
 - After modifying repository files, run focused tests, then relevant broader tests and static checks. Report diagnostic overrides explicitly, distinguish focused from full-suite results, and state which applicable validation stages (such as coverage generation, coverage import, analysis and quality gates) were performed, with each stage's observed outcome.

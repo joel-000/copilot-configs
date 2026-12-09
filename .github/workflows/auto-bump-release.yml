@@ -25,11 +25,21 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Calculate next version tag
+      - name: Check for existing release and calculate next version tag
         id: version
+        env:
+          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
         shell: bash
         run: |
           set -euo pipefail
+          # A rerun for the same merge must not allocate another version.
+          released_tag="$(git tag --list 'v*' --points-at "$MERGE_SHA" | head -n1)"
+          if [ -n "$released_tag" ]; then
+            echo "Merge commit ${MERGE_SHA} is already released as ${released_tag}. Skipping."
+            echo "already_released=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
           latest_tag="$(git tag --list 'v*' --sort=-v:refname | head -n1)"
           if [ -z "$latest_tag" ]; then
             latest_tag="v0.0.0"
@@ -49,6 +59,7 @@ jobs:
           echo "next_tag=$next_tag" >> "$GITHUB_OUTPUT"
 
       - name: Create release for next version
+        if: steps.version.outputs.already_released != 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NEXT_TAG: ${{ steps.version.outputs.next_tag }}

@@ -13,6 +13,7 @@ on:
 concurrency:
   group: auto-bump-release-master
   cancel-in-progress: false
+  queue: max
 
 jobs:
   bump-release:

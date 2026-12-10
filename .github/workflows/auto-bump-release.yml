@@ -32,6 +32,21 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          latest_tag="$(git tag --list 'v*' --sort=-v:refname | head -n1)"
+          if [ -z "$latest_tag" ]; then
+            latest_tag="v0.0.0"
+          else
+            # A rerun still targets the original merge, even after a newer merge has released.
+            git merge-base --is-ancestor "refs/tags/${latest_tag}^{commit}" "$MERGE_SHA" || {
+              ancestry_status=$?
+              if [ "$ancestry_status" -ne 1 ]; then
+                exit "$ancestry_status"
+              fi
+              echo "Merge commit ${MERGE_SHA} does not include ${latest_tag}. Skipping release."
+              exit 0
+            }
+          fi
+
           # A rerun for the same merge reuses its existing tag instead of allocating another version;
           # the release step then skips if that tag already has a release.
           existing_tag="$(git tag --list 'v*' --points-at "$MERGE_SHA" | head -n1)"
@@ -39,11 +54,6 @@ jobs:
             echo "Merge commit ${MERGE_SHA} is already tagged as ${existing_tag}."
             echo "next_tag=$existing_tag" >> "$GITHUB_OUTPUT"
             exit 0
-          fi
-
-          latest_tag="$(git tag --list 'v*' --sort=-v:refname | head -n1)"
-          if [ -z "$latest_tag" ]; then
-            latest_tag="v0.0.0"
           fi
 
           # Legacy tags such as v1.13 have an implicit zero patch.
@@ -61,6 +71,7 @@ jobs:
           echo "next_tag=$next_tag" >> "$GITHUB_OUTPUT"
 
       - name: Create release for next version
+        if: steps.version.outputs.next_tag != ''
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NEXT_TAG: ${{ steps.version.outputs.next_tag }}

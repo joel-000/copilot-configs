@@ -195,7 +195,18 @@ def validate_skills_dir(skills_dir: Path, errors: List[str]) -> None:
         return
 
     for path in sorted(skills_dir.glob("*/SKILL.md")):
-        check_required_keys(path, ("name", "description"), errors)
+        result = check_required_keys(path, ("name", "description"), errors)
+        if not result:
+            continue
+        _, frontmatter = result
+        name = extract_scalar(frontmatter, "name")
+        if not name:
+            errors.append(f"missing parseable name in {path}")
+        elif name != path.parent.name:
+            errors.append(
+                f"skill name {name!r} does not match directory "
+                f"{path.parent.name!r} in {path}"
+            )
 
 
 def check_for_prompt_artifacts(base_dir: Path, errors: List[str]) -> None:

@@ -15,21 +15,25 @@ Keep a rule in one authoritative file. Repeating it across instructions, skills 
 
 ### Skills and agent availability
 
-Skill discovery is not the same as loading or following the skill. Copilot clients may select a discovered skill when relevant, and users may invoke it by name. VS Code's Copilot custom-agent format also supports a `skills:` list to preload skills for that agent; the VS Code Local harness does not support that field. Do not assume a skill is automatically available to every agent type, subagent or runtime. Check the target harness documentation and verify the behavior in the client.
+Skill discovery is not the same as loading or following the skill. Copilot clients may select a discovered skill when relevant, and users may invoke it by name. VS Code's Copilot custom-agent format also supports a `skills:` list to preload skills for that agent. The [VS Code custom-agent reference](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference) states, "Local doesn't accept `skills` or `mcp-servers`"; this describes that VS Code harness, not all local runtimes. Do not assume a skill is automatically available to every agent type, subagent or runtime. Check the target harness documentation and verify the behavior in the client.
 
 Keep approval, authorization, scope and other essential guardrails in global or applicable path-specific instructions, not only in a skill. Use a skill for the detailed procedure that follows those constraints. Skills can improve reuse and reduce always-loaded context, but their optional activation makes them a poor home for rules that must always be present.
 
 ## Compatibility and maintenance
 
-The pack is distributed to VS Code and PyCharm, but common file formats do not guarantee identical feature support. GitHub documents JetBrains support for relevant customization features as preview; support can depend on plugin version. VS Code also documents harness-specific custom-agent fields, locations and activation behavior. Treat claims about another client, a subagent, a personal skill directory or a special frontmatter field as unverified until documented for that surface or tested there.
+The pack is distributed to VS Code and PyCharm, but common file formats do not guarantee identical feature support. GitHub's feature matrix lists JetBrains Agent Skills as preview from plugin version 1.5.64 (checked 2026-12-11); this guide records a documentation check, not a runtime test against a particular VS Code or PyCharm version. Record the app and plugin versions when client behavior is tested. Treat claims about another client, a subagent, a personal skill directory or a special frontmatter field as unverified until documented for that surface or tested there.
 
 When adding or changing configuration:
 
 1. Update the source under `copilot/`, not an installed `.github/` or `~/.copilot/` copy.
 2. Route each rule by when it must activate; avoid duplication and overly broad `applyTo` patterns.
-3. Keep skill directory IDs consistent with references in custom-agent `skills:` lists.
-4. Run `python3 scripts/validate.py`. It checks the global instruction word limit and verifies that custom-agent skill references point to a skill in the same pack tree.
+3. Keep each skill's directory name, `SKILL.md` `name`, and custom-agent `skills:` references identical. The validator checks this invariant.
+4. Run `python3 scripts/validate.py` and `PYTHONPATH=. pytest tests/test_validate.py`. The validator checks frontmatter references and the global instruction word limit; the focused tests cover skill-list parsing and validation. Pytest is not a pack dependency.
 5. For behavior that depends on a client or harness, verify it in both VS Code and PyCharm where supported, and record preview or version constraints.
+
+The validator does not detect duplicated rules across files. Keep one authoritative copy and check for overlap during review.
+
+The `skills:` validator accepts simple top-level YAML inline arrays or block lists of lowercase, hyphenated skill IDs. Unsupported forms, such as a scalar value or an inline list with a trailing comment, are reported as unparseable.
 
 ## Sources
 

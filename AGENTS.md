@@ -43,6 +43,14 @@
 - Keep skills directory-based (`skills/<name>/SKILL.md`); agents and
   instructions are flat files in their own folders.
 
+## Configuration placement
+- Keep broadly applicable rules that must be present on every request in `copilot/copilot-instructions.md`; keep it within 500 words.
+- Put file- or language-specific conventions in `.instructions.md` files with narrow `applyTo` patterns.
+- Put optional, task-triggered procedures and their supporting resources in skills. Discovery does not guarantee selection; do not move essential guardrails into skills.
+- Use custom agents for distinct roles with different responsibilities, tools or output contracts. Keep shared rules in instructions, not duplicated in agent bodies.
+- Treat frontmatter fields as harness-specific. For example, custom-agent `skills:` preloading is not supported by every harness; validate behavior in the supported clients.
+- Keep each rule in one authoritative place. See [Configuration maintenance](docs/maintaining.md) for placement rationale, compatibility notes and sources.
+
 ## Decision board
 - Use the decision board for substantive decisions with real tradeoffs or
   uncertainty, such as what to move, cut or reword, or which design to adopt.

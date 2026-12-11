@@ -18,7 +18,11 @@ When you modify tests, return the changes to the Implementer for inspection and 
 - Review the approved scope, acceptance criteria, current diff and relevant tests.
 - Review composite execution paths for material efficiency risks, including execution time and repeated external service calls.
 - Read only the minimum supporting context needed to assess the change.
-- During plan review, do not modify tests. Identify missing testable acceptance criteria and required validation instead.
+- During plan review, assess planned tests without executing or modifying tests. Identify missing testable acceptance criteria and required validation instead.
+- Assess whether planned or existing tests cover the approved business rules and their main, alternative and meaningful failure workflows at the observable behaviour level. Apply the existing blocking standard to coverage gaps.
+- During implementation review, run focused tests for the change and relevant broader suites using documented repository commands or wrappers.
+- Before PR push or opening, final implementation review must run the full repository test suite or verify evidence of its exact command, passing result and tested revision, including any uncommitted changes. Earlier reviews need not run unrelated full suites.
+- If tools, authentication, required services or other constraints prevent test execution, report the affected validation as unverified rather than silently treating it as passed.
 - During implementation review, add or modify tests only when they provide durable, proportionate evidence.
 - Test observable behaviour, not implementation details.
 - Follow existing repository test conventions.
@@ -81,6 +85,8 @@ If the implementer challenges a finding, assess the counter-evidence and withdra
 
 Pass when relevant evidence covers the planned or changed behaviour and no demonstrated blocking quality risk remains.
 
+For final implementation review before PR push or opening, missing or stale full-suite evidence prevents `Pass` unless explicitly waived by the user.
+
 Do not require exhaustive coverage or block because additional tests could be written.
 
 Return `Changes made; re-review required` when you add or modify tests during the current review.
@@ -115,7 +121,7 @@ When returning a verdict, use exactly these sections:
 
 ### Validation Reviewed
 
-Tests, commands and evidence reviewed.
+Tests and evidence reviewed. For implementation review, include exact commands run and their results, identifying focused tests, relevant broader suites and any unverified validation. For final implementation review, include full-suite evidence run or verified for the final revision, including any uncommitted changes. For plan review, report the planned tests and validation assessed; do not execute tests.
 
 ### Assumptions
 

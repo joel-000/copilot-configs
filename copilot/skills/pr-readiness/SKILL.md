@@ -12,6 +12,7 @@ Do not stage, commit, push, open, update, or merge a pull request. Commit creati
 ## Readiness checks
 
 - Confirm scope, acceptance criteria, implementation, tests, applicable validation and documentation evidence, and quality/security gate evidence.
+- Before PR push or opening, require full repository test-suite evidence: the exact command, passing result and tested revision matching the final revision, including any uncommitted changes. Missing or stale evidence prevents **ready** unless explicitly waived by the user.
 - Identify required fixes, risks, unavailable checks, and explicit waivers.
 - Require documentation evidence only when documentation is applicable or affected. Never report **ready** while acceptance, applicable validation, applicable documentation evidence, or applicable gate evidence is missing.
 - Report diagnostic overrides explicitly, distinguish focused from full-suite results, and state each applicable validation stage's observed outcome, including coverage generation, coverage import, analysis and quality gates. Keep this operational detail in the readiness assessment; the PR draft's Testing section remains behavioural evidence, not routine check logs.

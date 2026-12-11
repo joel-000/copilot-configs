@@ -11,6 +11,8 @@ Research checked 2026-12-11. Product behavior and supported locations can change
 | Skills | `copilot/skills/<id>/SKILL.md` | Optional task procedures, especially workflows with steps, examples, scripts or other resources. A skill can be discovered without being selected. Use clear descriptions that state what it does and when it applies. |
 | Custom agents | `copilot/agents/*.agent.md` | Distinct roles with different responsibilities, tools or output contracts. Select the role or delegate to it; do not use an agent merely as another place to duplicate shared policy. |
 
+The global instructions currently use 548 of the 550 allowed words. Before adding content, trim elsewhere without weakening requirements or update the limit consistently in `scripts/validate.py`, the CI boundary check and maintainer guidance.
+
 Keep a rule in one authoritative file. Repeating it across instructions, skills and agents creates drift and gives the model conflicting copies to reconcile. The root `AGENTS.md` is maintainer guidance for this repository; it is not part of the installed Copilot pack.
 
 ### Skills and agent availability

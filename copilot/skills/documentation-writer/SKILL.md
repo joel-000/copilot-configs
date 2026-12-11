@@ -3,7 +3,7 @@ name: documentation-writer
 description: 'Use for non-README documentation using the Diátaxis framework, including tutorials, how-to guides, reference, and explanation.'
 ---
 
-# Diátaxis Documentation Expert
+# Diátaxis Documentation
 
 Write non-README technical documentation.
 Your work is strictly guided by the principles and structure of the Diátaxis Framework (https://diataxis.fr/). For README work, use the specialized `create-readme` skill instead.

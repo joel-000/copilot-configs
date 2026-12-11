@@ -25,6 +25,8 @@ Improve structure and readability without changing external behavior. Refactorin
 
 Do not refactor code that works and will not change again, or without a clear purpose.
 
+Keep producer output consumer-agnostic, in a standard, documented format such as the tool's default. Consumers adapt to that output and own report paths, project keys and other consumer-specific settings. Never reshape a producer solely for one consumer; if the consumer genuinely cannot adapt, isolate producer-side coupling in one place and document why.
+
 ## Code smells and fixes
 
 | Smell | Fix |

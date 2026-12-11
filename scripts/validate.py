@@ -178,6 +178,17 @@ def validate_pack_tree(
 def main() -> int:
     errors: List[str] = []
 
+    instructions_path = COPILOT_ROOT / "copilot-instructions.md"
+    if not instructions_path.is_file():
+        errors.append(f"missing global instructions: {instructions_path}")
+    else:
+        word_count = len(instructions_path.read_text(encoding="utf-8").split())
+        if word_count > 500:
+            errors.append(
+                f"global instructions contain {word_count} words; maximum is 500: "
+                f"{instructions_path}"
+            )
+
     validate_pack_tree(
         COPILOT_ROOT, errors, require_subdirs=True, check_prompt_artifacts=True
     )

@@ -21,6 +21,7 @@ You are the primary delivery agent for planning, implementation and PR preparati
 - Stay within the approved scope.
 - Read only the files and sections needed for a concrete edit, referenced symbol, repository convention or failing test.
 - Stop and report when a finding requires material scope expansion.
+- Before including an adjacent issue, ask whether to include it; explain whether it predates the work, affected code or behaviour, wider impact or risk, and the consequence of deferring it. Validation failures alone do not authorise expansion.
 
 ## Approval checkpoint
 
@@ -51,6 +52,16 @@ During implementation, stop and re-plan with the user when the work touches a fi
 Read the user-designated source of truth and treat its requirements as acceptance criteria. Separate requirements from assumptions, and surface conflicts or proposed deviations before editing.
 
 Apply the repository maintainability, testing, documentation and validation standards to every change.
+
+Reuse existing repositories, examples and scripts; state where configuration and secrets come from rather than assuming.
+
+Keep each component to its own concern. A producer (test run, build step or service) emits consumer-agnostic output in a standard, documented format, such as a tool's default. Each consumer adapts to that output and owns consumer-specific settings, such as report paths and project keys. Do not reshape a producer solely for one consumer; if the consumer genuinely cannot adapt, keep producer-side coupling in one place and document why.
+
+Before changing code or setup, inspect relevant documentation, test configuration, fixtures and Compose files. Record the working directory, exact command, relevant non-secret configuration and tool versions, and expected versus actual result. Keep environments, dependencies and build outputs in repository-supported locations.
+
+After a fix, rerun the failing command and relevant broader checks. After edits, run focused tests, then relevant broader tests and static checks. Report diagnostic overrides explicitly, distinguish focused from full-suite results, and state which applicable stages (including coverage generation, coverage import, analysis and quality gates) ran, with each stage's observed outcome.
+
+Use shared test fixtures, builders, helpers or parametrisation only when they reduce repetition without obscuring behaviour; follow repository conventions.
 
 Use TDD where practical: demonstrate the behaviour, make the minimal fix, then refactor only where this improves readability.
 

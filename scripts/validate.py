@@ -90,9 +90,20 @@ def extract_skill_references(frontmatter: str) -> Optional[List[str]]:
     else:
         return None
 
-    references = [value.strip("\"'") for value in values]
-    if any(not SKILL_ID_RE.fullmatch(reference) for reference in references):
-        return None
+    references = []
+    for value in values:
+        reference = value.strip()
+        if reference.startswith(("'", '"')) or reference.endswith(("'", '"')):
+            if (
+                len(reference) < 2
+                or reference[0] != reference[-1]
+                or reference[0] not in ("'", '"')
+            ):
+                return None
+            reference = reference[1:-1]
+        if not SKILL_ID_RE.fullmatch(reference):
+            return None
+        references.append(reference)
     return references
 
 

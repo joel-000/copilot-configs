@@ -37,7 +37,12 @@ def validate_pack(
 
 @pytest.mark.parametrize(
     "skills_value",
-    ["skills: [example-skill]", "skills:\n  - example-skill"],
+    [
+        "skills: [example-skill]",
+        "skills:\n  - example-skill",
+        "skills: ['example-skill']",
+        'skills:\n  - "example-skill"',
+    ],
 )
 def test_accepts_existing_skill_references(tmp_path: Path, skills_value: str) -> None:
     assert validate_pack(tmp_path, skills_value) == []
@@ -73,6 +78,28 @@ def test_rejects_unknown_skill_reference(tmp_path: Path) -> None:
 
 def test_rejects_unparseable_skill_list(tmp_path: Path) -> None:
     errors = validate_pack(tmp_path, "skills: example-skill")
+
+    assert len(errors) == 1
+    assert "unparseable skills list" in errors[0]
+
+
+@pytest.mark.parametrize(
+    "skills_value",
+    [
+        "skills: ['example-skill]",
+        "skills: [example-skill']",
+        "skills:\n  - 'example-skill",
+        "skills:\n  - example-skill'",
+        'skills: ["example-skill]',
+        'skills: [example-skill"]',
+        'skills:\n  - "example-skill',
+        'skills:\n  - example-skill"',
+    ],
+)
+def test_rejects_unmatched_skill_quotes(
+    tmp_path: Path, skills_value: str
+) -> None:
+    errors = validate_pack(tmp_path, skills_value)
 
     assert len(errors) == 1
     assert "unparseable skills list" in errors[0]

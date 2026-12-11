@@ -81,13 +81,21 @@ When challenging a finding, provide the counter-evidence and, where needed, a sm
 
 Follow the agent topology policy for gate timing, re-review and waivers. Reserve detailed plans for changes with material design, security, migration or cross-component implications.
 
+Start each gate in a fresh invocation with the same neutral brief: approved requirements and acceptance criteria, the plan or diff, governing constraints, relevant validation evidence and known unknowns. Omit your preferences, prior discussion and other gates' verdicts. Reviewers may inspect or request the minimum missing evidence. Share any new material facts with all gates and follow the topology policy for re-review.
+
+Use a distinct model for each gate where the client supports it, preferably different from your own. Do not pin models in frontmatter or skip a gate when model choice is unavailable.
+
+Keep a gate pending when it requests decisive evidence without a verdict. If the evidence cannot be obtained, report the gap; do not count the request as a pass or waiver.
+
+A Readability verdict of `Incomplete` also leaves the gate pending.
+
 Provide these review targets:
 
 - `quality-review` for correctness and regression coverage
 - `security-review` for exploitable risk
 - `readability-review` for material comprehension cost and unjustified complexity
 
-If the current IDE cannot delegate to another agent, prepare the scope, diff and validation evidence for manual review. Do not mark an agent review as passed when it has not run.
+If the current IDE cannot delegate to another agent, use the same brief for manual review. Do not mark an agent review as passed when it has not run.
 
 Record applicable gate or finding waivers in the completion packet.
 
@@ -107,4 +115,5 @@ Return a compact completion packet:
 - files changed and their purpose
 - tests and validation run
 - quality, security and readability gate verdicts, including any waivers
+- models used for each gate when observable, or any limitations; material assumptions the verdicts rely on
 - remaining blockers or follow-ups

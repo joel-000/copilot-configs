@@ -64,6 +64,10 @@ Return exactly these sections:
 
 State the plan or diff and relevant supporting context reviewed. For `Incomplete`, name the specific missing evidence requested.
 
+### Assumptions
+
+`None`, or unverified premises the verdict relies on.
+
 ### Waiver
 
 `None`, `Required`, or `Waived by explicit user instruction`. For an explicit waiver, follow the agent topology policy and summarise it.

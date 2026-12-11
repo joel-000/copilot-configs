@@ -13,6 +13,7 @@ COPILOT_ROOT = ROOT / "copilot"
 REQUIRED_SUBDIRS = ("agents", "instructions", "skills")
 FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---", re.S)
 KEY_RE = re.compile(r"^(\w[\w-]*):", re.M)
+SKILL_ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
 class ValidationError(Exception):
@@ -53,6 +54,36 @@ def extract_handoff_agents(frontmatter: str) -> List[str]:
         value.strip().strip("\"'")
         for value in re.findall(r"^\s+agent:\s*(.+)$", block, re.M)
     ]
+
+
+def extract_skill_references(frontmatter: str) -> Optional[List[str]]:
+    match = re.search(r"^skills:[ \t]*(.*)$", frontmatter, re.M)
+    if not match:
+        return []
+
+    value = match.group(1).strip()
+    if value.startswith("[") and value.endswith("]"):
+        entries = value[1:-1].strip()
+        if not entries:
+            return []
+        values = [entry.strip() for entry in entries.split(",")]
+    elif not value:
+        block = extract_indented_block(frontmatter, "skills")
+        if not block:
+            return None
+        values = [
+            item.strip()
+            for item in re.findall(r"^\s*-\s*(.+?)\s*$", block, re.M)
+        ]
+        if count_yaml_list_items(block) != len(values):
+            return None
+    else:
+        return None
+
+    references = [value.strip("\"'") for value in values]
+    if any(not SKILL_ID_RE.fullmatch(reference) for reference in references):
+        return None
+    return references
 
 
 def count_yaml_list_items(block: Optional[str]) -> int:
@@ -131,6 +162,26 @@ def validate_agent_handoffs(
                 errors.append(f"unknown handoff agent {agent!r} in {path}")
 
 
+def validate_agent_skills(
+    agent_records: List[Tuple[Path, Set[str], str]],
+    skills_dir: Path,
+    errors: List[str],
+) -> None:
+    available_skills = {
+        path.parent.name for path in skills_dir.glob("*/SKILL.md")
+    }
+    for path, keys, frontmatter in agent_records:
+        if "skills" not in keys:
+            continue
+        references = extract_skill_references(frontmatter)
+        if references is None:
+            errors.append(f"unparseable skills list in {path}")
+            continue
+        for skill in references:
+            if skill not in available_skills:
+                errors.append(f"unknown skill reference {skill!r} in {path}")
+
+
 def validate_instructions_dir(instructions_dir: Path, errors: List[str]) -> None:
     if not instructions_dir.is_dir():
         return
@@ -171,6 +222,7 @@ def validate_pack_tree(
 
     agent_names, agent_ids, agent_records = collect_agent_records(pack_root / "agents", errors)
     validate_agent_handoffs(agent_names, agent_ids, agent_records, errors)
+    validate_agent_skills(agent_records, pack_root / "skills", errors)
     validate_instructions_dir(pack_root / "instructions", errors)
     validate_skills_dir(pack_root / "skills", errors)
 

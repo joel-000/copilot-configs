@@ -1,6 +1,6 @@
 ---
 name: quasi-coder
-description: 'Use when interpreting and implementing code from shorthand, quasi-code, pseudo-code or natural language descriptions, including incomplete snippets, typos, incorrect terminology or non-technical or semi-technical requirements to translate into production-quality code.'
+description: 'Use to implement production-quality code from shorthand, quasi-code, pseudo-code, incomplete code snippets, or natural-language descriptions, including typos, incorrect terminology, and non-technical or semi-technical requirements.'
 ---
 
 # Quasi-Coder

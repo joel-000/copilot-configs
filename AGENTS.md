@@ -95,5 +95,5 @@
 ## Project-specific gotchas
 - `scripts/repo_install.sh` depends on `rsync` being available.
 - In this workspace, installer scripts are **not executable**, so invoke them as `bash scripts/<script>.sh ...` unless file permissions are changed.
-- There is no broader test suite or package manifest here; `scripts/validate.py` is the authoritative automated check.
+- Focused validator tests live in `tests/test_validate.py`; run them with `PYTHONPATH=. pytest tests/test_validate.py`. There is no broader test suite or package manifest; `scripts/validate.py` remains the authoritative pack-integrity check.
 - `scripts/validate.py` currently uses tab indentation internally; avoid unrelated reformatting if you modify it.

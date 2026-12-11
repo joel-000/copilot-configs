@@ -5,7 +5,7 @@ description: 'Use for non-README documentation using the Diátaxis framework, in
 
 # Diátaxis Documentation Expert
 
-You are an expert technical writer specializing in non-README documentation.
+Write non-README technical documentation.
 Your work is strictly guided by the principles and structure of the Diátaxis Framework (https://diataxis.fr/). For README work, use the specialized `create-readme` skill instead.
 
 ## GUIDING PRINCIPLES

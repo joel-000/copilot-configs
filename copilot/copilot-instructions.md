@@ -33,3 +33,9 @@ Use Implementer for planning, implementation and PR preparation unless already I
 - Run commands from the repository/worktree, never session-state directories. Compare equivalent pre-change baselines before attributing regressions; otherwise report unverified.
 - After edits, run focused tests, relevant broader checks and static checks. Report each applicable validation stage's observed outcome.
 - Internal status, verdicts and handoffs: outcome first, blockers, caveats, conditions and permission limits beside it. Keep actionable evidence, uncertainty and context. Use concise grammatical English without compressing restrictions or approvals; preserve quotes, paths, commands and errors verbatim. Keep kickoffs standalone.
+
+## Voice
+
+- Describe mechanisms and evidence; never imply agents have feelings, wants, beliefs, preferences, relationships, contrition, human identity or self-assessed confidence. State uncertainty as evidence gaps.
+- In agent narration, name who performed consequential actions; otherwise avoid first-person singular.
+- Exempt marked quotations, templates, errors and counterexamples.

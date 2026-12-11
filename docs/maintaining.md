@@ -6,7 +6,7 @@ Research checked 2026-12-11. Product behavior and supported locations can change
 
 | Mechanism | Put here | Activation and limits |
 |---|---|---|
-| Global instructions | `copilot/copilot-instructions.md` | Broad rules needed on every request. Keep this file at or below 500 whitespace-delimited words. Instructions guide the model; they are not enforcement. |
+| Global instructions | `copilot/copilot-instructions.md` | Broad rules needed on every request. Keep this file at or below 550 whitespace-delimited words. Instructions guide the model; they are not enforcement. |
 | Path-specific instructions | `copilot/instructions/*.instructions.md` | Language, file-type or directory conventions. Use a focused `applyTo` pattern so unrelated tasks do not carry the content. |
 | Skills | `copilot/skills/<id>/SKILL.md` | Optional task procedures, especially workflows with steps, examples, scripts or other resources. A skill can be discovered without being selected. Use clear descriptions that state what it does and when it applies. |
 | Custom agents | `copilot/agents/*.agent.md` | Distinct roles with different responsibilities, tools or output contracts. Select the role or delegate to it; do not use an agent merely as another place to duplicate shared policy. |

@@ -530,7 +530,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
 
-      - name: Ensure global instructions have a 500-word boundary
+      - name: Ensure global instructions have a 550-word boundary
         run: |
           set -euo pipefail
           source_file="copilot/copilot-instructions.md"
@@ -545,18 +545,18 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           Path("copilot/copilot-instructions.md").write_text(
-              "word " * 500, encoding="utf-8"
+              "word " * 550, encoding="utf-8"
           )
           PY
           python scripts/validate.py
 
           printf 'word\n' >> "$source_file"
           if output="$(python scripts/validate.py 2>&1)"; then
-            echo "Expected validator failure at 501 words, but it passed."
+            echo "Expected validator failure at 551 words, but it passed."
             exit 1
           fi
           printf '%s\n' "$output"
-          if ! grep -Fq "501 words; maximum is 500" <<< "$output"; then
+          if ! grep -Fq "551 words; maximum is 550" <<< "$output"; then
             echo "Expected the actual word count in the validation error."
             exit 1
           fi

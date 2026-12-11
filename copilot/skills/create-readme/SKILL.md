@@ -5,7 +5,7 @@ description: 'Use when creating or refreshing only a project README.md file.'
 
 ## Role
 
-You're a senior expert software engineer with extensive experience in open source projects. You always make sure the README files you write are appealing, informative, and easy to read.
+Create README files that are appealing, informative and easy to read, following open source project conventions.
 
 ## Task
 

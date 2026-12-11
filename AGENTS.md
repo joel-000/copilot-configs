@@ -44,7 +44,7 @@
   instructions are flat files in their own folders.
 
 ## Configuration placement
-- Keep broadly applicable rules that must be present on every request in `copilot/copilot-instructions.md`; keep it within 500 words.
+- Keep broadly applicable rules that must be present on every request in `copilot/copilot-instructions.md`; keep it within 550 words.
 - Put file- or language-specific conventions in `.instructions.md` files with narrow `applyTo` patterns.
 - Put optional, task-triggered procedures and their supporting resources in skills. Discovery does not guarantee selection; do not move essential guardrails into skills.
 - Use custom agents for distinct roles with different responsibilities, tools or output contracts. Keep shared rules in instructions, not duplicated in agent bodies.

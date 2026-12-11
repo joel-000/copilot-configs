@@ -81,7 +81,9 @@ On `Pass`, keep the response terse. Use `None` for empty sections and do not inv
 
 ## Output
 
-Return exactly these sections:
+If a missing fact prevents a verdict under the existing review standard, ask for that fact and the smallest check needed instead of issuing a verdict.
+
+When returning a verdict, use exactly these sections:
 
 ### Verdict
 
@@ -115,6 +117,10 @@ Tests, commands, configuration and controls reviewed.
 ### Context Limitations
 
 `None`, or missing context that materially affected the verdict.
+
+### Assumptions
+
+`None`, or unverified premises the verdict relies on.
 
 ### Waiver
 

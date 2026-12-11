@@ -55,14 +55,27 @@
 - Use the decision board for substantive decisions with real tradeoffs or
   uncertainty, such as what to move, cut or reword, or which design to adopt.
   Skip routine mechanical choices with one obvious answer.
-- Brief three independent agents on distinct models with the same relevant
-  context and constraints. Use existing agents within the allowed topology;
-  no new agent type is required. Ask each for a verdict, concrete reasons and
-  a recommended change (replacement wording where relevant).
-- Compare verdicts, revise and re-run the board to seek consensus. If
+- For this repository's advisory board, use three fresh, read-only Copilot
+  `rubber-duck` invocations per round on distinct, verifiable models. These
+  are built-in reviewers, not installed gate agents. If this setup is
+  unavailable, stop and report the limitation.
+- Give everyone the same neutral brief: the approved request, candidate
+  artifact or options, governing constraints, relevant facts and known
+  unknowns. Omit advocacy, prior discussion and other members' verdicts.
+  Share newly verified material facts with all members before finalising
+  the round.
+- Assign one member separately as Assumption Challenger. Before seeking
+  additional context, have it advise from the artifact and shared brief
+  alone, naming the most consequential unverified premise, its consequence
+  if false and the smallest check, if any.
+- Ask everyone for a recommendation, concrete reasons, assumptions and a
+  suggested change (replacement wording where relevant). Board members do
+  not edit files or issue gate verdicts.
+- Compare recommendations, revise and re-run the board to seek consensus. If
   disagreement remains after the re-run, stop and report it to the user;
   never settle it by majority vote or any single agent's view.
-- Record the decision and board verdicts in the completion packet.
+- Record the decision, participating models and board recommendations in
+  the completion packet.
 - The decision board advises and is separate from the review gates. It does
   not replace user approval, repository constraints or the quality, security
   and readability gates.

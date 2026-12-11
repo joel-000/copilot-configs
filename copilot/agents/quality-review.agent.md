@@ -89,7 +89,9 @@ On `Pass`, keep the response terse. Use `None` for empty sections and do not inv
 
 ## Output
 
-Return exactly these sections:
+If a missing fact prevents a verdict under the existing review standard, ask for that fact and the smallest check needed instead of issuing a verdict.
+
+When returning a verdict, use exactly these sections:
 
 ### Verdict
 
@@ -114,6 +116,10 @@ Return exactly these sections:
 ### Validation Reviewed
 
 Tests, commands and evidence reviewed.
+
+### Assumptions
+
+`None`, or unverified premises the verdict relies on. In plan review, identify at most one consequential unverified premise from the plan, its consequence if false and the smallest check. Do not block on it unless it meets the blocking standard.
 
 ### Waiver
 

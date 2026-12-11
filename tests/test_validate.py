@@ -43,6 +43,27 @@ def test_accepts_existing_skill_references(tmp_path: Path, skills_value: str) ->
     assert validate_pack(tmp_path, skills_value) == []
 
 
+def test_accepts_indentationless_skill_reference(tmp_path: Path) -> None:
+    assert validate_pack(tmp_path, "skills:\n- example-skill") == []
+
+
+def test_checks_skill_references_after_blank_lines(tmp_path: Path) -> None:
+    errors = validate_pack(
+        tmp_path,
+        "skills:\n  - example-skill\n\n  - missing-skill",
+    )
+
+    assert len(errors) == 1
+    assert "unknown skill reference 'missing-skill'" in errors[0]
+
+
+def test_rejects_scalar_in_block_skill_list(tmp_path: Path) -> None:
+    errors = validate_pack(tmp_path, "skills:\n  missing-skill")
+
+    assert len(errors) == 1
+    assert "unparseable skills list" in errors[0]
+
+
 def test_rejects_unknown_skill_reference(tmp_path: Path) -> None:
     errors = validate_pack(tmp_path, "skills: [missing-skill]")
 

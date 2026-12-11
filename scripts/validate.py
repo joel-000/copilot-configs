@@ -57,9 +57,17 @@ def extract_handoff_agents(frontmatter: str) -> List[str]:
 
 
 def extract_skill_references(frontmatter: str) -> Optional[List[str]]:
-    match = re.search(r"^skills:[ \t]*(.*)$", frontmatter, re.M)
-    if not match:
+    lines = frontmatter.splitlines()
+    skill_line = next(
+        (index for index, line in enumerate(lines) if line.startswith("skills:")),
+        None,
+    )
+    if skill_line is None:
         return []
+
+    match = re.fullmatch(r"skills:[ \t]*(.*)", lines[skill_line])
+    if not match:
+        return None
 
     value = match.group(1).strip()
     if value.startswith("[") and value.endswith("]"):
@@ -68,14 +76,16 @@ def extract_skill_references(frontmatter: str) -> Optional[List[str]]:
             return []
         values = [entry.strip() for entry in entries.split(",")]
     elif not value:
-        block = extract_indented_block(frontmatter, "skills")
-        if not block:
-            return None
-        values = [
-            item.strip()
-            for item in re.findall(r"^\s*-\s*(.+?)\s*$", block, re.M)
-        ]
-        if count_yaml_list_items(block) != len(values):
+        values = []
+        for line in lines[skill_line + 1 :]:
+            if KEY_RE.match(line):
+                break
+            item = re.fullmatch(r"[ \t]*-[ \t]+(.+?)\s*", line)
+            if item:
+                values.append(item.group(1))
+            elif line.strip() and not line.lstrip().startswith("#"):
+                return None
+        if not values:
             return None
     else:
         return None

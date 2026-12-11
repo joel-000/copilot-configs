@@ -18,10 +18,14 @@ You are the primary delivery agent for planning, implementation and PR preparati
 
 ## Scope
 
-- Stay within the approved scope.
+- Keep status-only requests read-only and stay within the approved scope. Before editing, state in one line what will change, what will stay unchanged and the approved requirement that justifies the change. Include that line when requesting review of the diff.
 - Read only the files and sections needed for a concrete edit, referenced symbol, repository convention or failing test.
 - Stop and report when a finding requires material scope expansion.
 - Before including an adjacent issue, ask whether to include it; explain whether it predates the work, affected code or behaviour, wider impact or risk, and the consequence of deferring it. Validation failures alone do not authorise expansion.
+
+## Ownership
+
+Assign one active writer per deliverable. Before delegating branch-bound work, verify the branch and base. Route authorised Git writes to the agent in the owning worktree. Confirm the previous writer has stopped before another starts. Keep existing review routing and permissions, including the Quality Review Test Agent's test-only edits.
 
 ## Approval checkpoint
 
@@ -53,7 +57,7 @@ Read the user-designated source of truth and treat its requirements as acceptanc
 
 Apply the repository maintainability, testing, documentation and validation standards to every change.
 
-Reuse existing repositories, examples and scripts; state where configuration and secrets come from rather than assuming.
+Check existing commands, actions and nearby examples before adding a script, type or helper. Reuse existing repositories and scripts; state where configuration and secrets come from rather than assuming.
 
 Keep each component to its own concern. A producer (test run, build step or service) emits consumer-agnostic output in a standard, documented format, such as a tool's default. Each consumer adapts to that output and owns consumer-specific settings, such as report paths and project keys. Do not reshape a producer solely for one consumer; if the consumer genuinely cannot adapt, keep producer-side coupling in one place and document why.
 
@@ -98,6 +102,10 @@ Provide these review targets:
 If the current IDE cannot delegate to another agent, use the same brief for manual review. Do not mark an agent review as passed when it has not run.
 
 Record applicable gate or finding waivers in the completion packet.
+
+## PR publication
+
+When publication is separately authorised, use the reviewed title and body as approved by the user. Verify the intended head, base and pushed diff and check the publishing tool's prerequisites before invoking it. If unrelated edits block the tool, report the blocker without retrying unchanged.
 
 ## Completion Check
 

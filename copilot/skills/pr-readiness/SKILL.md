@@ -31,7 +31,7 @@ Write as the user, who publishes the PR under their own name, for a reviewer who
 - **Testing:** Behavioural evidence that applies to the final diff, stated as results. Say when evidence came from mocks or isolated services. Omit routine syntax, lint and whitespace checks. Never imply broader coverage than the evidence supports. Include documentation evidence only when documentation is applicable or affected.
 - **Anything Else:** Limitations, assumptions or compatibility constraints the reviewer must know; omit when empty.
 
-Use the independent Readability Review Agent's implementation review with the diff for context and the actual PR draft as a separate review target. Require a draft-specific verdict applying the guidance above for author voice, relevance, clarity and brevity; a diff verdict does not count. Resolve blocking draft findings and have material draft revisions re-reviewed. Show the draft only after it passes; if review is unavailable or cannot be completed, report the blocker in the readiness assessment and withhold the draft.
+Use the independent Readability Review Agent's implementation review with the diff for context and the actual PR draft as a separate review target. Require a draft-specific verdict applying the guidance above for author voice, relevance, clarity and brevity; a diff verdict does not count. Resolve blocking draft findings and have material draft revisions re-reviewed. Show the full final draft only after it passes; if review is unavailable or cannot be completed, report the blocker in the readiness assessment and withhold the draft.
 
 ### Readiness assessment
 

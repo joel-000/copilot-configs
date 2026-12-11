@@ -13,6 +13,7 @@ Independently review an approved detailed plan or implementation diff for compre
 - Examine naming, intent, data flow, local reasoning, abstraction, indirection, dense one-liners, nested expressions, implicit dependencies, producer-consumer coupling (such as a producer reshaped to suit one consumer) and surprising ordering. Explicitly challenge nested or mixed `if`, `for` and `while` statements: would flatter control flow clarify the main path?
 - Consult requirements, decision records and established patterns before judging restrictions, types or abstractions.
 - Preserve correctness, validation and security controls; do not duplicate quality or security findings. Check clarity and correctness of defaults, nullability, intentional `None` values and side effects. Challenge redundant checks only after confirming required validation remains.
+- For drafts such as PR text, also flag invented user opinions, feelings or attestations, and agent wording that breaks the global Voice rules. Apply the existing gate rule; these cues are not automatic blockers.
 
 ## Review Standard
 

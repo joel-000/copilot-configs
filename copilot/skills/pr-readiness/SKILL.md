@@ -22,7 +22,7 @@ Return two clearly separate parts: a **PR draft** and a **readiness assessment**
 
 ### PR draft
 
-Write as the user, who publishes the PR under their own name, for a reviewer who has the diff but not the conversation. Use no agent voice or conversation references (such as "user-requested" or "previously"), commit hashes or order, file inventories, or restatement of the diff. State each fact once.
+Write as the user, who publishes the PR under their own name, for a reviewer who has the diff but not the conversation. Use no agent voice or conversation references (such as "user-requested" or "previously"), commit hashes or order, file inventories, or restatement of the diff. State each fact once. Include the user's opinions, feelings or attestations (for example, "I have tested…") only when the user supplied them.
 
 - **Title:** Prefix the actual ticket key when one exists; never invent a key. Use the ticket name only when it accurately describes the change; otherwise follow the key with a concise change summary. Without a ticket, use a concise, specific summary.
 - **What:** The behaviour change and its scope; give any incidental change one plain line.

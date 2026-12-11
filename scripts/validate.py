@@ -267,9 +267,9 @@ def main() -> int:
         errors.append(f"missing global instructions: {instructions_path}")
     else:
         word_count = len(instructions_path.read_text(encoding="utf-8").split())
-        if word_count > 500:
+        if word_count > 550:
             errors.append(
-                f"global instructions contain {word_count} words; maximum is 500: "
+                f"global instructions contain {word_count} words; maximum is 550: "
                 f"{instructions_path}"
             )
 

@@ -1,6 +1,6 @@
 ---
 name: quasi-coder
-description: 'Expert 10x engineer skill for interpreting and implementing code from shorthand, quasi-code, and natural language descriptions. Use when collaborators provide incomplete code snippets, pseudo-code, or descriptions with potential typos or incorrect terminology. Excels at translating non-technical or semi-technical descriptions into production-quality code.'
+description: 'Use when interpreting and implementing code from shorthand, quasi-code, pseudo-code or natural language descriptions, including incomplete snippets, typos, incorrect terminology or non-technical or semi-technical requirements to translate into production-quality code.'
 ---
 
 # Quasi-Coder

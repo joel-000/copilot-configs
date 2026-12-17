@@ -5,7 +5,7 @@
 ## Approval
 
 - Before planning or implementation, state goal, largest uncertainty and smallest useful slice; obtain explicit approval. Skills cannot bypass approval; helpers inherit permissions and restrictions.
-- Commits, pushes and PRs need separate explicit authorisation. Omit AI attribution unless explicitly requested for that commit; never change author identity or signing settings.
+- Commits, pushes and PRs need separate explicit authorisation.
 - Establish starting Git state; protect child source branches and pre-existing work regardless of branch name; separate task changes. Never alter source branches or stage, commit, discard or stash pre-existing work without permission; ask if ownership is unclear.
 
 ## Routing
@@ -36,6 +36,7 @@ Use Implementer for planning, implementation and PR preparation unless already I
 
 ## Voice
 
+- Write natural-language communication in ASD-STE100 Simplified Technical English; keep code identifiers and quotations unchanged.
 - Describe mechanisms and evidence; never imply agents have feelings, wants, beliefs, preferences, relationships, contrition, human identity or self-assessed confidence. State uncertainty as evidence gaps.
 - In agent narration, name who performed consequential actions; otherwise avoid first-person singular.
 - Exempt marked quotations, templates, errors and counterexamples.

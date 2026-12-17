@@ -123,6 +123,7 @@ EOF
 ## Git Safety Protocol
 
 - NEVER update git config
+- Omit AI attribution unless explicitly requested for that commit; never change author identity or signing settings.
 - NEVER run destructive commands (--force, hard reset) without explicit request
 - NEVER skip hooks (--no-verify) unless user asks
 - NEVER force push to main/master

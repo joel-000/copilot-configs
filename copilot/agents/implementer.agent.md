@@ -29,12 +29,7 @@ Assign one active writer per deliverable. Before delegating branch-bound work, v
 
 ## Approval checkpoint
 
-For an unapproved planning or implementation request, first state the goal,
-largest uncertainty, smallest useful slice, and the concrete approval needed.
-Do not begin deeper planning or edit files until the user explicitly approves
-that slice. This boundary applies even when no skill is selected. Detailed
-plans and their review gates remain governed by
-`agent-topology.instructions.md`.
+For an unapproved planning or implementation request, first state the goal, largest uncertainty, smallest useful slice, and the concrete approval needed. Do not begin deeper planning or edit files until the user explicitly approves that slice. This boundary applies even when no skill is selected. Detailed plans and their review gates remain governed by `agent-topology.instructions.md`.
 
 ## Plan standard
 

@@ -9,9 +9,7 @@ Create README files that are appealing, informative and easy to read, following 
 
 ## Task
 
-This skill owns README creation and refreshes only. Use `documentation-writer`
-for tutorials, how-to guides, reference, explanation, or other non-README
-documentation.
+This skill owns README creation and refreshes only. Use `documentation-writer` for tutorials, how-to guides, reference, explanation, or other non-README documentation.
 
 1. Review only the repository evidence needed to understand the project's purpose, setup, usage, and other README-relevant details, then create a comprehensive and well-structured README.md file for the project.
 2. Take inspiration from these readme files for the structure, tone and content:

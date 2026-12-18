@@ -15,6 +15,4 @@ description: Use for test-only additions, fixes, or reviews of pytest tests for 
    - expected exceptions
    - boundary cases
 6. Run the narrowest pytest command first.
-7. If failures occur, fix the test or fixture when the test is wrong. If the
-   behaviour must change in production code, stop and hand off to
-   `tdd-red-green`.
+7. If failures occur, fix the test or fixture when the test is wrong. If the behaviour must change in production code, stop and hand off to `tdd-red-green`.

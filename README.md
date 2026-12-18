@@ -30,7 +30,7 @@ copilot/
 
 ## Install into a repository
 
-By default, the repository installer performs a safe merge and does not delete existing files in the target repository.
+By default, the repository installer performs a safe merge. It can overwrite existing files at paths the pack provides and keeps other existing files.
 
 ```bash
 bash scripts/repo_install.sh /path/to/repository
@@ -45,7 +45,7 @@ bash scripts/repo_install.sh /path/to/repository/.github
 If you want the target tree to exactly mirror this pack, use prune mode explicitly:
 
 ```bash
-bash scripts/repo_install.sh --prune /path/to/repository
+bash scripts/repo_install.sh --prune --confirm-prune /path/to/repository
 ```
 
 Show help:
@@ -86,7 +86,7 @@ bash scripts/global_install.sh --help
 Run the built-in validator before copying changes into other repositories:
 
 ```bash
-python scripts/validate.py
+python3 scripts/validate.py
 ```
 
 The validator currently checks:
@@ -105,17 +105,15 @@ The validator currently checks:
 - Prefer additive installs by default; only use `--prune` when you intend to remove unmanaged target files.
 - When adding or changing an agent handoff, validate that its `agent` value matches an agent `name` or agent filename without `.agent.md`.
 - When adding a new configuration artifact, include complete frontmatter so the validator can enforce consistency.
-- Repository installs are safe-merge by default. During upgrade they remove
-  pack-owned copies of the five legacy `.github/prompts/*.prompt.md` files plus
-  `.github/instructions/prompt.instructions.md`, while preserving unrelated
-  target files. Use `--prune --confirm-prune` only when you intend exact
-  mirroring of the destination.
+- Repository installs are safe-merge by default. They update pack-managed paths and keep unrelated target files. Use `--prune --confirm-prune` only when you intend exact mirroring of the destination.
 
 ## Recommended workflow for updates
 
+Replace `<smoke-test-dir>` with a new directory whose path has no symlink components; the installer rejects symlinked paths, including `/tmp` on macOS.
+
 ```bash
-python scripts/validate.py
-bash scripts/repo_install.sh /tmp/copilot-config-smoke-test
+python3 scripts/validate.py
+bash scripts/repo_install.sh <smoke-test-dir>
 ```
 
 Review the copied `.github/` tree in the smoke-test directory before distributing the update more broadly.
@@ -128,8 +126,8 @@ Review the copied `.github/` tree in the smoke-test directory before distributin
 2. Confirm the approved slice before deeper planning or implementation.
 3. If a detailed plan exists, obtain quality, security, and readability reviews before implementation; small tasks do not require a detailed plan.
 4. Pass compact handoff packets (approved slice, plan or delta, and gate results) between stages.
-5. Run `python scripts/validate.py`.
-6. Run `bash scripts/repo_install.sh <smoke-test-dir>` without `--prune`.
+5. Run `python3 scripts/validate.py`.
+6. Run `bash scripts/repo_install.sh <smoke-test-dir>` without `--prune`, using a directory as described in [Recommended workflow for updates](#recommended-workflow-for-updates).
 7. Review the implementation delta with all three gates before final readiness; re-review only when a later change materially affects a gate's concerns.
 8. Review the installed `.github` tree before broader rollout.
 
@@ -139,7 +137,7 @@ Review the copied `.github/` tree in the smoke-test directory before distributin
 - [ ] **Pass:** Detailed plans receive all three reviews before implementation. **Fail:** Implementation starts with a required gate blocked or outstanding.
 - [ ] **Pass:** Handoffs stay compact and delta-based. **Fail:** Later stages restate full prior outputs without need.
 - [ ] **Pass:** All three implementation gates pass or are explicitly waived before final readiness. **Fail:** A required gate is outstanding.
-- [ ] **Pass:** `python scripts/validate.py` exits successfully. **Fail:** Validator reports any error.
+- [ ] **Pass:** `python3 scripts/validate.py` exits successfully. **Fail:** Validator reports any error.
 - [ ] **Pass:** `bash scripts/repo_install.sh <smoke-test-dir>` runs without `--prune` and completes successfully. **Fail:** Install fails or uses prune mode.
 - [ ] **Pass:** Smoke-test `.github` tree is reviewed before wider rollout. **Fail:** No review checkpoint is recorded.
 

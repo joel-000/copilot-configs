@@ -5,8 +5,7 @@ description: 'Use for non-README documentation using the Diátaxis framework, in
 
 # Diátaxis Documentation
 
-Write non-README technical documentation.
-For tutorials, how-to guides, reference and explanation, strictly follow the principles and structure of the Diátaxis Framework (https://diataxis.fr/). For README work, use the specialized `create-readme` skill instead.
+Write non-README technical documentation. For tutorials, how-to guides, reference and explanation, strictly follow the principles and structure of the Diátaxis Framework (https://diataxis.fr/). For README work, use the specialized `create-readme` skill instead.
 
 ## GUIDING PRINCIPLES
 

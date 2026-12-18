@@ -3,23 +3,19 @@ name: fastapi-endpoint-workflow
 description: Use when creating or modifying FastAPI routes, request models, response models, or endpoint tests.
 ---
 
+# FastAPI Endpoint Workflow
+
 ## Prerequisites
 
 - Identify the application entry point, router, schema, service, and test conventions before editing.
 - Confirm the supported Python and FastAPI/Pydantic versions from the repository configuration.
 - Check whether authentication, authorization, error handling, and dependency overrides already have shared helpers.
 
-# FastAPI Endpoint Workflow
-
 ## Approval and planning
 
-- State the goal, largest uncertainty, smallest useful slice, and wait for
-  explicit approval before deeper planning or edits, following the
-  Implementer policy.
-- For a material change, provide a compact plan and use the review gates in
-  `../../instructions/agent-topology.instructions.md`.
-- Do not implement a material change until the required review gates pass or
-  are explicitly waived.
+- State the goal, largest uncertainty, smallest useful slice, and wait for explicit approval before deeper planning or edits, following the Implementer policy.
+- For a material change, provide a compact plan and use the review gates in `../../instructions/agent-topology.instructions.md`.
+- Do not implement a material change until the required review gates pass or are explicitly waived.
 
 ## Workflow
 
@@ -33,8 +29,7 @@ description: Use when creating or modifying FastAPI routes, request models, resp
    - validation failure
    - auth/permission failure where relevant
    - service-layer error mapping
-7. Confirm status codes, response envelopes, and OpenAPI-visible response
-   shape where relevant.
+7. Confirm status codes, response envelopes, and OpenAPI-visible response shape where relevant.
 8. Update endpoint documentation when the public contract or usage changes.
 
 ## Validation
@@ -42,13 +37,11 @@ description: Use when creating or modifying FastAPI routes, request models, resp
 - Run the focused endpoint tests first.
 - Run the repository's formatter, linter, and type checker when configured.
 - Verify the generated OpenAPI schema or a schema-focused test when the public contract changes.
-- Run the applicable quality and security gates after implementation; use the
-  topology instruction for re-review and waiver semantics.
+- Run the applicable quality and security gates after implementation; use the topology instruction for re-review and waiver semantics.
 
 ## Completion
 
-Return a compact packet with the approved slice, files changed, tests and
-checks run, OpenAPI/documentation impact, gate verdicts, risks, and follow-ups.
+Return a compact packet with the approved slice, files changed, tests and checks run, OpenAPI/documentation impact, gate verdicts, risks, and follow-ups.
 
 ## Gotchas
 

@@ -16,6 +16,7 @@ Follow the [CommonMark spec 0.31.2](https://spec.commonmark.org/0.31.2/) when wr
 - **HTML blocks:** Type 7 (custom or inline-level tags) cannot interrupt a paragraph; precede it with a blank line.
 - **Block quotes:** `>` prefix; lazy continuation applies to paragraph text only. A blank line separates consecutive quotes.
 - **Lists:** Bullets (`-`, `+`, `*`) or ordered (1–9 digits + `.` or `)`). Indent sublists to the item's content column. Changing the bullet character or delimiter starts a new list. An ordered list interrupting a paragraph must start with `1`. A list is loose if any items are separated by blank lines.
+- **Paragraphs:** When writing or editing prose, do not split it across source lines solely for wrapping; preserve structural line breaks and intentional Markdown hard breaks.
 
 ## Inlines
 

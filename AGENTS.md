@@ -16,8 +16,7 @@
   - agent handoff `agent` references resolve to a real agent `name` or agent file ID
   - duplicate agent names are not introduced
   - local `.github/` files are validated for their own frontmatter and references only (no root-vs-source mirror comparison)
-- Cross-file references are string-based. Agent handoffs may target either an
-  agent display `name:` or the agent filename without `.agent.md`.
+- Cross-file references are string-based. Agent handoffs may target either an agent display `name:` or the agent filename without `.agent.md`.
 
 ## Frontmatter and file-shape conventions
 - Every managed artifact starts with YAML frontmatter at the top of the file.
@@ -25,9 +24,7 @@
   - agents: `name`, `description`
   - instructions: `description`, `applyTo`
   - skills: `name`, `description`
-- Keep scalar frontmatter simple and conventional. `scripts/validate.py`
-  extracts fields like `name:` and handoff `agent:` values with regex, so
-  unusual YAML formatting is riskier here than in parser-backed systems.
+- Keep scalar frontmatter simple and conventional. `scripts/validate.py` extracts fields like `name:` and handoff `agent:` values with regex, so unusual YAML formatting is riskier here than in parser-backed systems.
 - File discovery is naming-based:
   - `copilot/agents/*.agent.md`
   - `copilot/instructions/*.instructions.md`
@@ -36,12 +33,10 @@
 ## Editing patterns to follow
 - Make changes under `copilot/`, then validate. Do not edit an installed `.github/` or `~/.copilot/` copy and backport later.
 - Do **not** add checks, tests, or workflow steps that enforce automatic synchronization between root `.github/` and `copilot/`.
-- Match the existing style: short, task-focused markdown with compact rules or numbered steps. Good examples:
-  - `copilot/agents/python-engineer.agent.md`
+- Match the existing style: short, task-focused markdown with compact rules or numbered steps. Good example:
   - `copilot/skills/fastapi-endpoint-workflow/SKILL.md`
 - When adding an agent, ensure `name:` is globally unique across all `copilot/agents/*.agent.md` files.
-- Keep skills directory-based (`skills/<name>/SKILL.md`); agents and
-  instructions are flat files in their own folders.
+- Keep skills directory-based (`skills/<name>/SKILL.md`); agents and instructions are flat files in their own folders.
 
 ## Configuration placement
 - Keep broadly applicable rules that must be present on every request in `copilot/copilot-instructions.md`; keep it within 550 words.
@@ -52,46 +47,27 @@
 - Keep each rule in one authoritative place. See [Configuration maintenance](docs/maintaining.md) for placement rationale, compatibility notes and sources.
 
 ## Decision board
-- Use the decision board for substantive decisions with real tradeoffs or
-  uncertainty, such as what to move, cut or reword, or which design to adopt.
-  Skip routine mechanical choices with one obvious answer.
-- For this repository's advisory board, use three fresh, read-only Copilot
-  `rubber-duck` invocations per round on distinct, verifiable models. These
-  are built-in reviewers, not installed gate agents. If this setup is
-  unavailable, stop and report the limitation.
-- Give everyone the same neutral brief: the approved request, candidate
-  artifact or options, governing constraints, relevant facts and known
-  unknowns. Omit advocacy, prior discussion and other members' verdicts.
-  Share newly verified material facts with all members before finalising
-  the round.
-- Assign one member separately as Assumption Challenger. Before seeking
-  additional context, have it advise from the artifact and shared brief
-  alone, naming the most consequential unverified premise, its consequence
-  if false and the smallest check, if any.
-- Ask everyone for a recommendation, concrete reasons, assumptions and a
-  suggested change (replacement wording where relevant). Board members do
-  not edit files or issue gate verdicts.
-- Compare recommendations, revise and re-run the board to seek consensus. If
-  disagreement remains after the re-run, stop and report it to the user;
-  never settle it by majority vote or any single agent's view.
-- Record the decision, participating models and board recommendations in
-  the completion packet.
-- The decision board advises and is separate from the review gates. It does
-  not replace user approval, repository constraints or the quality, security
-  and readability gates.
+- Use the decision board for substantive decisions with real tradeoffs or uncertainty, such as what to move, cut or reword, or which design to adopt. Skip routine mechanical choices with one obvious answer.
+- For this repository's advisory board, use three fresh, read-only Copilot `rubber-duck` invocations per round on distinct, verifiable models. These are built-in reviewers, not installed gate agents. If this setup is unavailable, stop and report the limitation.
+- Give everyone the same neutral brief: the approved request, candidate artifact or options, governing constraints, relevant facts and known unknowns. Omit advocacy, prior discussion and other members' verdicts. Share newly verified material facts with all members before finalising the round.
+- Assign one member separately as Assumption Challenger. Before seeking additional context, have it advise from the artifact and shared brief alone, naming the most consequential unverified premise, its consequence if false and the smallest check, if any.
+- Ask everyone for a recommendation, concrete reasons, assumptions and a suggested change (replacement wording where relevant). Board members do not edit files or issue gate verdicts.
+- Compare recommendations, revise and re-run the board to seek consensus. If disagreement remains after the re-run, stop and report it to the user; never settle it by majority vote or any single agent's view.
+- Record the decision, participating models and board recommendations in the completion packet.
+- The decision board advises and is separate from the review gates. It does not replace user approval, repository constraints or the quality, security and readability gates.
 
 ## Developer workflow
 - Validate before and after edits:
   ```bash
-  python scripts/validate.py
+  python3 scripts/validate.py
   ```
-- Smoke-test installation after structural changes:
+- Smoke-test installation after structural changes. In both commands below, replace `<smoke-test-dir>` with a new directory whose path has no symlink components; the installer rejects symlinked paths, including `/tmp` on macOS:
   ```bash
-  bash scripts/repo_install.sh /tmp/copilot-config-smoke-test
+  bash scripts/repo_install.sh <smoke-test-dir>
   ```
 - For exact-mirror behavior during a smoke test:
   ```bash
-  bash scripts/repo_install.sh --prune /tmp/copilot-config-smoke-test
+  bash scripts/repo_install.sh --prune --confirm-prune <smoke-test-dir>
   ```
 - Check installer usage:
   ```bash
@@ -99,14 +75,8 @@
   bash scripts/global_install.sh --help
   ```
 
-- Repository installation is safe-merge by default. It removes pack-owned
-  copies of the five known legacy `.github/prompts/*.prompt.md` files plus
-  `.github/instructions/prompt.instructions.md` during upgrade, while
-  preserving unrelated target files. Use the repository's confirmed `--prune`
-  flow only when exact mirroring is intended.
+- Repository installation is safe-merge by default. It updates pack-managed paths and keeps unrelated target files. Use the repository's confirmed `--prune` flow only when exact mirroring is intended.
 
 ## Project-specific gotchas
 - `scripts/repo_install.sh` depends on `rsync` being available.
-- In this workspace, installer scripts are **not executable**, so invoke them as `bash scripts/<script>.sh ...` unless file permissions are changed.
 - Focused validator tests live in `tests/test_validate.py`; run them with `PYTHONPATH=. pytest tests/test_validate.py`. There is no broader test suite or package manifest; `scripts/validate.py` remains the authoritative pack-integrity check.
-- `scripts/validate.py` currently uses tab indentation internally; avoid unrelated reformatting if you modify it.

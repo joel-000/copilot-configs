@@ -29,9 +29,7 @@ def validate_pack(
     )
 
     errors: list[str] = []
-    validate_pack_tree(
-        tmp_path, errors, require_subdirs=False, check_prompt_artifacts=False
-    )
+    validate_pack_tree(tmp_path, errors, require_subdirs=False)
     return errors
 
 

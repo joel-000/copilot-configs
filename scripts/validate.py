@@ -230,14 +230,7 @@ def validate_skills_dir(skills_dir: Path, errors: List[str]) -> None:
             )
 
 
-def check_for_prompt_artifacts(base_dir: Path, errors: List[str]) -> None:
-    for path in sorted(base_dir.rglob("*.prompt.md")):
-        errors.append(f"legacy prompt artifacts are not allowed: {path}")
-
-
-def validate_pack_tree(
-    pack_root: Path, errors: List[str], require_subdirs: bool, check_prompt_artifacts: bool
-) -> None:
+def validate_pack_tree(pack_root: Path, errors: List[str], require_subdirs: bool) -> None:
     if not pack_root.is_dir():
         if require_subdirs:
             errors.append(f"missing source directory: {pack_root}")
@@ -249,8 +242,6 @@ def validate_pack_tree(
             if not subdir.is_dir():
                 errors.append(f"missing expected directory: {subdir}")
         check_for_symlinks(pack_root, errors)
-        if check_prompt_artifacts:
-            check_for_prompt_artifacts(pack_root, errors)
 
     agent_names, agent_ids, agent_records = collect_agent_records(pack_root / "agents", errors)
     validate_agent_handoffs(agent_names, agent_ids, agent_records, errors)
@@ -273,12 +264,8 @@ def main() -> int:
                 f"{instructions_path}"
             )
 
-    validate_pack_tree(
-        COPILOT_ROOT, errors, require_subdirs=True, check_prompt_artifacts=True
-    )
-    validate_pack_tree(
-        ROOT / ".github", errors, require_subdirs=False, check_prompt_artifacts=False
-    )
+    validate_pack_tree(COPILOT_ROOT, errors, require_subdirs=True)
+    validate_pack_tree(ROOT / ".github", errors, require_subdirs=False)
 
     if errors:
         print("Validation failed:", file=sys.stderr)
